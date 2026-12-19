@@ -22,6 +22,8 @@ The application provides a dashboard that displays important inventory statistic
 - **Error Handling:** Displays messages when API requests fail.
 - **Responsive Interface:** Supports desktop and smaller screen layouts.
 - **Database Persistence:** Stores product information in MongoDB.
+- **Category Filter:** Filter products based on their categories.
+- **Low Stock Alerts:** Display products that need restocking based on minimum stock levels.
 
 ## Technologies Used
 

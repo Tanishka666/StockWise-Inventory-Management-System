@@ -170,7 +170,7 @@ const filteredProducts = products.filter((product) => {
     (product) =>
         product.quantity > 0 &&
         product.quantity <= product.minStock
-      ).length;
+).length;
 
     // Dashboard calculations
     const lowStockProducts = products.filter(
@@ -183,7 +183,10 @@ const filteredProducts = products.filter((product) => {
         (product) => product.quantity === 0
     ).length;
 
-    
+    const totalStock = products.reduce(
+        (total, product) => total + product.quantity,
+        0
+    );
 
     const totalInventoryValue = products.reduce(
     (total, product) => total + (product.price * product.quantity),
@@ -223,6 +226,7 @@ const filteredProducts = products.filter((product) => {
                         <h2>{outOfStock}</h2>
                     </div>
 
+                    
                     
 
                 </section>
