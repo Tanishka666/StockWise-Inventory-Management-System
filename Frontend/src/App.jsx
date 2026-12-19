@@ -7,6 +7,7 @@ const API = 'http://localhost:5000/api/products';
 
 function App() {
     const [products, setProducts] = useState([]);
+    const [selectedCategory, setSelectedCategory] = useState('All');
 
     const [form, setForm] = useState({
         name: '',
@@ -144,26 +145,50 @@ function App() {
         }
     };
 
-    // Search products by name
-    const filteredProducts = products.filter((product) =>
-        product.name.toLowerCase().includes(search.toLowerCase())
-    );
+    // Get unique product categories
+const categories = [
+    'All',
+    ...new Set(products.map((product) => product.category))
+];
+
+// Search and filter products
+const filteredProducts = products.filter((product) => {
+    const matchesSearch = product.name
+        .toLowerCase()
+        .includes(search.toLowerCase());
+
+    const matchesCategory =
+        selectedCategory === 'All' ||
+        product.category === selectedCategory;
+
+    return matchesSearch && matchesCategory;
+});
+
+
+     // Low stock count for dashboard
+    const lowStock = products.filter(
+    (product) =>
+        product.quantity > 0 &&
+        product.quantity <= product.minStock
+      ).length;
 
     // Dashboard calculations
-    const lowStock = products.filter(
-        (product) =>
-            product.quantity > 0 &&
-            product.quantity <= product.minStock
-    ).length;
+    const lowStockProducts = products.filter(
+    (product) =>
+        product.quantity > 0 &&
+        product.quantity <= product.minStock
+);
 
     const outOfStock = products.filter(
         (product) => product.quantity === 0
     ).length;
 
-    const totalStock = products.reduce(
-        (total, product) => total + product.quantity,
-        0
-    );
+    
+
+    const totalInventoryValue = products.reduce(
+    (total, product) => total + (product.price * product.quantity),
+    0
+);
 
     return (
         <div className="app">
@@ -197,6 +222,8 @@ function App() {
                         <h3>Out of Stock</h3>
                         <h2>{outOfStock}</h2>
                     </div>
+
+                    
 
                 </section>
 
@@ -285,18 +312,54 @@ function App() {
 
                 </section>
 
+{/* Low Stock Alerts */}
+<section className="panel">
+    <h2>Low Stock Alerts</h2>
+
+    {lowStockProducts.length === 0 ? (
+        <p className="empty">
+            All products have sufficient stock.
+        </p>
+    ) : (
+        <div className="alert-list">
+            {lowStockProducts.map((product) => (
+                <div className="alert-item" key={product._id}>
+                    <div>
+                        <strong>{product.name}</strong>
+                        <p>Category: {product.category}</p>
+                    </div>
+
+                    <span className="low">
+                        Only {product.quantity} left
+                    </span>
+                </div>
+            ))}
+        </div>
+    )}
+</section>
                 {/* Product Inventory */}
                 <section className="panel">
 
                     <div className="table-heading">
-                        <h2>Product Inventory</h2>
+    <h2>Product Inventory</h2>
 
-                        <input
-                            placeholder="Search product..."
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                        />
-                    </div>
+    <input
+        placeholder="Search product..."
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
+    />
+
+    <select
+        value={selectedCategory}
+        onChange={(e) => setSelectedCategory(e.target.value)}
+    >
+        {categories.map((category) => (
+            <option key={category} value={category}>
+                {category}
+            </option>
+        ))}
+    </select>
+</div>
 
                     <div className="table-wrap">
 

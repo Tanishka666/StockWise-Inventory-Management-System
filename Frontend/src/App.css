@@ -216,3 +216,40 @@ input {
         font-size: 13px;
     }
 }
+
+/* Low Stock Alert Panel */
+.alert-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.alert-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: #fff7ed;
+    border-left: 4px solid #f59e0b;
+    border-radius: 6px;
+}
+
+.alert-item p {
+    margin-top: 5px;
+    font-size: 13px;
+    color: #666;
+}
+
+.alert-item .low {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+@media (max-width: 480px) {
+    .alert-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
