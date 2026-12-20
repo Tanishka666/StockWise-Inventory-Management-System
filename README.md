@@ -10,7 +10,7 @@ The application provides a dashboard that displays important inventory statistic
 
 ## Features
 
-- **Dashboard:** Displays total products, total stock quantity, low-stock products and out-of-stock products.
+- **Dashboard:** Displays total products, low-stock products and out-of-stock products.
 - **Add Products:** Add new products with name, category, price, quantity and minimum stock level.
 - **View Inventory:** Display all products in a structured inventory table.
 - **Update Products:** Edit existing product information.
@@ -236,7 +236,6 @@ AI suggestions were reviewed and tested rather than accepted without verificatio
 
 - User authentication and role-based access.
 - Stock adjustment and restocking management.
-- Product category filtering.
 - Inventory transaction history.
 - Supplier management.
 - Low-stock email notifications.
