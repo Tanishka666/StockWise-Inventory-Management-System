@@ -85,6 +85,10 @@ StockWise/
 └── README.md
 ```
 
+## Demo Video
+
+[Watch StockWise Inventory Management System Demo](https://drive.google.com/file/d/1KZ-CLi3AMJgLPab5rR8suGTgMzdTzmK2/view?usp=sharing)
+
 ## Application Architecture
 
 StockWise follows a client-server architecture.
